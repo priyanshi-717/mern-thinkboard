@@ -8,7 +8,17 @@ export const getAllNotes = async (req, res) => {
     } catch (error) {
         console.log("Error in getAllNotes", error);
         res.status(500).json({message:"Internal server error"});
+    }
+}
 
+export const getNoteById = async (req,res) => {
+    try {
+        const note = await Note.findById(req.params.id)
+        if(!note) return res.status(404).json({message:"note not found"});
+        res.status(200).json(note)
+    } catch (error) {
+        console.log("Error in  getNoteById", error);
+        res.status(500).json({message:"Internal server error"});
     }
 }
 
@@ -50,13 +60,3 @@ export const deleteNote = async (req,res) => {
     }
 }
 
-export const getNoteById = async (req,res) => {
-    try {
-        const note = await Note.findById(req.params.id)
-        if(!note) return res.status(404).json({message:"note not found"});
-        res.status(200).json(note)
-    } catch (error) {
-        console.log("Error in  getNoteById", error);
-        res.status(500).json({message:"Internal server error"});
-    }
-}
